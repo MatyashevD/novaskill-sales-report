@@ -1,0 +1,5 @@
+name = "novaskill-email-bot"
+main = "bot/worker.js"
+compatibility_date = "2024-12-01"
+account_id = "dc3ef010c28777e525dd04d52a014a74"
+workers_dev = true

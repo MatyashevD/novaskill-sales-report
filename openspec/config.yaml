@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  Language: ru
+  All artifacts must be written in ru.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  UI copy of the page is Russian.
+
+  Project: интерактивный одностраничный лендинг-отчёт NovaSkill для тестового задания LENIVINS.AI (AI Intern Product Builder). Аудитория — коммерческий директор. Вопрос: переходить ли с аутсорсингового отдела продаж на собственную команду и какой штат нужен.
+
+  Company: условная EdTech NovaSkill, онлайн-программы через вебинары. Период наблюдения: июнь–август 2026. Цифры только из брифа. Внешние источники и дополнительное исследование не использовать. Допущения, которые нельзя вывести из цифр, помечать на странице.
+
+  Stack: чистый HTML/CSS/JS, без сборки и без npm. Графики — inline SVG. Локальный запуск — файл или любой static server. Публикация — публичный GitHub и GitHub Pages.
+
+  Design: оригинальный графитовый дашборд в духе Mullion (DIXI): крупная метрика, hairline-сетка, status chips, один сигнальный цвет, светлая и тёмная темы не обязательны в первой версии. Не копировать файлы коммерческого кита. Не использовать токены WB Drive. Это отчёт-дашборд, не маркетинговый сайт с иллюстрациями.
+
+  Scope of this change: задача №1, локальная страница и публичная ссылка. 5–7 блоков, решение считывается за 30–40 секунд, десктоп и ширина около 360 px.
+
+  Out of this change: задача №2 (Telegram-бот и Google Sheet как база), финансовая модель ФОТ, брендбук LENIVINS, реальные CRM и телефония.
+
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always state what is out of scope
+    - Record calculation assumptions explicitly
+  specs:
+    - Requirements describe observable behavior of the landing report
+    - Each requirement has at least one scenario
+    - Do not specify backend, auth, or external APIs
+  design:
+    - "Prototype only: HTML/CSS/JS, inline SVG, no build step"
+    - "Original Mullion-like visual system, not WB Drive tokens"
+    - "Numbers on the page must not contradict each other"
+  tasks:
+    - Break work into a local page first, then a public GitHub Pages link
+    - Each interactive control maps to a spec requirement
+
+operations:
+  apply:
+    guidance:
+      - Implement only files in novaskill-sales-report
+      - Do not modify the WB Drive Figma workspace
+  archive:
+    guidance:
+      - Merge the landing behavior into openspec/specs

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaSkill — человек первым</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>NovaSkill</strong>
+      <span>июнь–август 2026</span>
+    </div>
+    <div class="switch" role="group" aria-label="Период">
+      <button type="button" data-month="june" aria-pressed="false">Июнь</button>
+      <button type="button" data-month="july" aria-pressed="false">Июль</button>
+      <button type="button" data-month="august" aria-pressed="true">Август</button>
+    </div>
+    <button type="button" id="open-rec">Показать рекомендацию</button>
+  </header>
+
+  <main class="page">
+    <section class="decision" id="verdict">
+      <div>
+        <h1>Человек первым</h1>
+        <p class="lead">На 65% сообщений сначала отвечает автоматика, человек подключается позже или не подключается. Свой штат из 7, 10 и 12 скорость не поднимет. Нужны два правила: человек отвечает первым, и около 8 человек в окне 18:30–22:30.</p>
+      </div>
+      <div>
+        <dl class="verdict-nums">
+          <div>
+            <dt>В смене</dt>
+            <dd>7</dd>
+          </div>
+          <div>
+            <dt>База 5/2</dt>
+            <dd>10</dd>
+          </div>
+          <div>
+            <dt>С резервом</dt>
+            <dd>12</dd>
+          </div>
+        </dl>
+        <p class="verdict-note">Размер августа, не лекарство</p>
+      </div>
+    </section>
+
+    <section class="kpi-row" id="kpi-row" aria-live="polite">
+      <article class="card">
+        <p class="eyebrow"><i class="swatch warm"></i> Тёплые в день</p>
+        <p class="kpi-num" id="kpi-warm">176</p>
+        <p class="delta" id="kpi-warm-delta">+38,6% к июлю</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow"><i class="swatch hot"></i> Горячие в день</p>
+        <p class="kpi-num hot" id="kpi-hot">18</p>
+        <p class="delta" id="kpi-hot-delta">+28,6% к июлю</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Полезные часы</p>
+        <p class="kpi-num" id="kpi-hours">48,0</p>
+        <p class="delta" id="kpi-staff">в смене 7 · база 10</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">В окне 18:30–22:30</p>
+        <p class="kpi-num" id="evening-presence">7,7</p>
+        <p class="delta">64% потока · 7 дней</p>
+      </article>
+    </section>
+
+    <div class="board">
+      <section class="panel chart-panel" id="demand" aria-labelledby="demand-title">
+        <div class="panel-head">
+          <h2 id="demand-title">Спрос</h2>
+          <p class="legend">
+            <span><i class="swatch warm"></i> Тёплые</span>
+            <span><i class="swatch hot"></i> Горячие</span>
+            <span><b id="kpi-ratio">9,8</b> на одну горячую</span>
+          </p>
+        </div>
+        <div class="plot">
+          <div class="plot-stats">
+            <p class="period-name" id="period-name">Август</p>
+            <p class="plot-num" id="plot-warm">176</p>
+            <p class="plot-sub" id="plot-delta">+38,6% к июлю</p>
+            <dl class="plot-meta">
+              <div><dt>Горячие</dt><dd id="plot-hot">18</dd></div>
+              <div><dt>Часы</dt><dd id="plot-hours">48,0</dd></div>
+              <div><dt>В окне</dt><dd id="plot-evening">7,7</dd></div>
+            </dl>
+          </div>
+          <div id="chart" class="chart"></div>
+        </div>
+        <p class="period-delta" id="period-delta">К июлю: тёплые +38,6%, горячие +28,6%.</p>
+      </section>
+
+      <section class="panel" id="funnel" aria-labelledby="funnel-title">
+        <div class="panel-head">
+          <h2 id="funnel-title">Воронка</h2>
+          <div class="switch" role="group" aria-label="Воронка">
+            <button type="button" data-funnel="warm" aria-pressed="true">Тёплые</button>
+            <button type="button" data-funnel="hot" aria-pressed="false">Горячие</button>
+          </div>
+        </div>
+        <p class="panel-note">На 100 лидов выбранного типа</p>
+        <div id="funnel-bars"></div>
+      </section>
+
+      <section class="panel" id="shift" aria-labelledby="shift-title">
+        <div class="panel-head">
+          <h2 id="shift-title">Смена</h2>
+          <p id="status-chip" class="chip balance">Баланс</p>
+        </div>
+        <p class="shift-value"><span id="shift-count">7</span> <span class="shift-unit">в смене</span></p>
+        <label class="slider-label" for="shift-range">Менеджеров в смене</label>
+        <div class="slider">
+          <input id="shift-range" type="range" min="2" max="16" step="1" value="7" aria-valuemin="2" aria-valuemax="16" aria-valuenow="7">
+          <span class="slider-mark">9,2 у подрядчика</span>
+        </div>
+        <p class="load" id="load-line">Нагрузка 6,9 ч на человека</p>
+        <dl class="roster" id="roster">
+          <div>
+            <dt>Потребность в смене</dt>
+            <dd id="roster-shift">48,0 ÷ 7 = 6,9 → 7 человек</dd>
+          </div>
+          <div>
+            <dt>База 5/2</dt>
+            <dd id="roster-base">48,0 ÷ 5 = 9,6 → 10 человек</dd>
+          </div>
+          <div>
+            <dt>6 смен в неделю <em>Альтернативный график</em></dt>
+            <dd id="roster-six">48,0 ÷ 6 = 8,0 → 8 человек</dd>
+          </div>
+          <div>
+            <dt>Резерв <em>Допущение: +2 к базе. В брифе нормы отсутствия нет.</em></dt>
+            <dd id="roster-reserve">12 человек</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="diagnosis" id="context">
+      <article class="panel diagnose" id="outsource">
+        <h2>Аутсорс</h2>
+        <p class="finding" id="automation-line">На 65% входящих сообщений сначала отвечает автоматика, человек подключается позже или не подключается.</p>
+        <dl class="facts" id="speed">
+          <div>
+            <dd>8 ч 40 мин</dd>
+            <dt>Медиана первого касания</dt>
+          </div>
+          <div>
+            <dd>6%</dd>
+            <dt>Ответ за 15 минут</dt>
+          </div>
+          <div>
+            <dd>34%</dd>
+            <dt>Ответ за 3 рабочих часа</dt>
+          </div>
+        </dl>
+      </article>
+      <article class="panel diagnose">
+        <h2>Подрядчик</h2>
+        <p class="finding">В смене уже 9,2 человека из 12. Августу по расчёту нужно 7. Тот же штат у себя скорость не поднимет.</p>
+        <dl class="facts" id="contractor">
+          <div><dd>12</dd><dt>В штате подрядчика</dt></div>
+          <div><dd>9,2</dd><dt>В среднем в смене</dt></div>
+          <div><dd>6,2 ч</dd><dt>Активность на человека</dt></div>
+          <div><dd>96</dd><dt>Попыток звонка в день</dt></div>
+          <div><dd>118</dd><dt>Сообщений в день</dt></div>
+          <div><dd>128 мин</dd><dt>Телефон, включая гудки</dt></div>
+        </dl>
+      </article>
+      <article class="panel diagnose" id="evening">
+        <h2>День запуска</h2>
+        <p class="finding">Это не июнь, июль или август. Пик обычно длится 2 дня. Окно то же: 18:30–22:30.</p>
+        <dl class="facts">
+          <div><dd>420</dd><dt>Новых контактов в средний день</dt></div>
+          <div><dd>690</dd><dt>Пик контактов за день</dt></div>
+          <div><dd>86</dd><dt>Пик горячих заявок</dt></div>
+        </dl>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="recommendation" aria-labelledby="rec-title">
+    <div class="dialog-top">
+      <p id="rec-status" class="chip balance">Баланс</p>
+      <button type="button" id="close-rec">Закрыть</button>
+    </div>
+    <h2 id="rec-title">Штат дыру не закроет</h2>
+    <p>На 65% входящих сообщений сначала отвечает автоматика, человек подключается позже или не подключается. Дневных часов хватает: подрядчик уже ставит 9,2 в смену. Свой отдел с тем же правилом повторит медиану 8 ч 40 мин.</p>
+    <p>Закрывают два правила. Человек отвечает первым, особенно на горячие. В окне 18:30–22:30 в смене около 8 человек, а не средние 9,2 за сутки. Свой отдел нужен, чтобы эти правила были вашими.</p>
+    <p>Размер августа при этих правилах: 7 в смене, база 10, резерв 12. Дни запуска, 420–690 контактов, остаются протоколом на два дня.</p>
+    <p id="rec-scenario">Сейчас в сценарии баланс.</p>
+  </dialog>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
